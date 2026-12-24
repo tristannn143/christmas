@@ -1,0 +1,553 @@
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #071d16,
+        #123d2b,
+        #081b16
+    );
+
+    font-family: Georgia, serif;
+    color: white;
+    overflow-x: hidden;
+    padding: 40px 15px;
+}
+
+.container {
+    text-align: center;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* CHRISTMAS HEADER */
+
+.christmas-lights {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #ffd978;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #f5dede;
+    margin-bottom: 45px;
+    font-size: 16px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 175px;
+    margin: 0 auto 30px;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #b22222;
+    border-radius: 8px;
+    z-index: 0;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    z-index: 4;
+    transform: translateY(-110px);
+
+}
+
+.letter span {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #d83b3b;
+
+    clip-path: polygon(
+        0 100%,
+        50% 45%,
+        100% 100%
+    );
+
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 55%;
+    background: #ef5350;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 3;
+}
+
+/* ENVELOPE OPEN ANIMATION */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-110px);
+    z-index: 4;
+}
+
+/* OPEN BUTTON */
+
+button {
+    background: #c62828;
+    color: white;
+    padding: 15px 25px;
+    border: 2px solid #ffd978;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e53935;
+    transform: scale(1.05);
+}
+
+/* LETTER MESSAGE */
+
+.message {
+    display: none;
+    background: #fff9ec;
+    color: #3b2921;
+    padding: 35px;
+    margin-top: 35px;
+    border-radius: 15px;
+    text-align: left;
+    line-height: 1.8;
+
+    box-shadow: 0 0 30px rgba(
+        255, 217, 120, 0.25
+    );
+}
+
+.message h2 {
+    color: #b22222;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.message p {
+    margin-bottom: 18px;
+}
+
+.closing {
+    text-align: center;
+    color: #a51d2d;
+}
+
+.heart {
+    text-align: center;
+    font-size: 35px;
+    margin-top: 15px;
+    animation: beat 1s infinite;
+}
+
+/* PINK LILY BOUQUET */
+
+.bouquet-section {
+    text-align: center;
+    margin-top: 60px;
+    padding: 30px 0;
+}
+
+.bouquet-section h2 {
+    color: #d63370;
+    margin-bottom: 10px;
+}
+
+.bouquet-section p {
+    color: #a65b78;
+}
+
+.animated-bouquet {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    margin: 30px auto;
+
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.animated-bouquet.bloom {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* FLOWER POSITION */
+
+.flower {
+    position: absolute;
+    width: 100px;
+    height: 240px;
+    bottom: 30px;
+}
+
+.flower-one {
+    left: 120px;
+    z-index: 3;
+}
+
+.flower-two {
+    left: 40px;
+    bottom: 20px;
+    transform: rotate(-15deg) scale(0.85);
+    z-index: 2;
+}
+
+.flower-three {
+    right: 30px;
+    bottom: 20px;
+    transform: rotate(15deg) scale(0.85);
+    z-index: 2;
+}
+
+/* FLOWER HEAD */
+
+.flower-head {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: 0;
+    left: 0;
+    animation: sway 4s ease-in-out infinite;
+}
+
+/* PINK PETALS */
+
+.petal {
+    position: absolute;
+    width: 35px;
+    height: 62px;
+    left: 32px;
+    top: 0;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f6,
+        #ffb5d0 45%,
+        #ec6098
+    );
+
+    border: 1px solid #f18caf;
+    border-radius: 50% 50% 45% 45%;
+    transform-origin: 50% 100%;
+    transform: rotate(0deg) scale(0);
+
+    box-shadow: 0 0 8px #ffc2da;
+}
+
+/* PETAL POSITIONS */
+
+.petal:nth-child(1) { --angle: 0deg; }
+.petal:nth-child(2) { --angle: 60deg; }
+.petal:nth-child(3) { --angle: 120deg; }
+.petal:nth-child(4) { --angle: 180deg; }
+.petal:nth-child(5) { --angle: 240deg; }
+.petal:nth-child(6) { --angle: 300deg; }
+
+/* PETAL BLOOM ANIMATION */
+
+.bloom .petal {
+    animation: openPetal 1.3s ease-out forwards;
+}
+
+.bloom .petal:nth-child(1) { animation-delay: 0.2s; }
+.bloom .petal:nth-child(2) { animation-delay: 0.35s; }
+.bloom .petal:nth-child(3) { animation-delay: 0.5s; }
+.bloom .petal:nth-child(4) { animation-delay: 0.65s; }
+.bloom .petal:nth-child(5) { animation-delay: 0.8s; }
+.bloom .petal:nth-child(6) { animation-delay: 0.95s; }
+
+@keyframes openPetal {
+    from {
+        transform: rotate(var(--angle)) scale(0);
+    }
+
+    to {
+        transform: rotate(var(--angle)) scale(1);
+    }
+}
+
+/* FLOWER CENTER */
+
+.flower-center {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    background: #f5c542;
+    border-radius: 50%;
+    top: 65px;
+    left: 42px;
+    z-index: 5;
+
+    box-shadow: 0 0 12px #ffdc73;
+    transform: scale(0);
+}
+
+.bloom .flower-center {
+    animation: appearCenter 0.5s 1.3s forwards;
+}
+
+@keyframes appearCenter {
+    to {
+        transform: scale(1);
+    }
+}
+
+/* SWAYING FLOWERS */
+
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(-4deg);
+    }
+
+    50% {
+        transform: rotate(4deg);
+    }
+}
+
+/* GREEN STEMS */
+
+.stem {
+    position: absolute;
+    width: 7px;
+    height: 180px;
+
+    background: linear-gradient(
+        to right,
+        #24613b,
+        #72a86b
+    );
+
+    left: 47px;
+    top: 80px;
+    border-radius: 10px;
+}
+
+/* LEAVES */
+
+.leaf {
+    position: absolute;
+    width: 90px;
+    height: 35px;
+
+    background: linear-gradient(
+        135deg,
+        #9bc77b,
+        #28613d
+    );
+
+    border-radius: 100% 0 100% 0;
+    z-index: 4;
+    transform: scale(0);
+}
+
+.bloom .leaf {
+    animation: growLeaf 1s 1.5s forwards;
+}
+
+.leaf-one {
+    top: 185px;
+    left: 50px;
+}
+
+.leaf-two {
+    top: 220px;
+    right: 35px;
+}
+
+.leaf-three {
+    top: 260px;
+    left: 80px;
+}
+
+.leaf-four {
+    top: 160px;
+    right: 40px;
+}
+
+@keyframes growLeaf {
+    to {
+        transform: scale(1);
+    }
+}
+
+/* BOUQUET WRAPPING */
+
+.bouquet-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 55px;
+    width: 230px;
+    height: 120px;
+
+    background: linear-gradient(
+        120deg,
+        #ffd3e2,
+        #f18eae,
+        #ffd3e2
+    );
+
+    clip-path: polygon(
+        10% 0,
+        90% 0,
+        100% 100%,
+        50% 75%,
+        0 100%
+    );
+
+    z-index: 5;
+}
+
+/* PINK RIBBON */
+
+.bouquet-ribbon {
+    position: absolute;
+    bottom: 75px;
+    left: 145px;
+    width: 55px;
+    height: 30px;
+    background: #d83c7a;
+    border-radius: 50%;
+    z-index: 6;
+}
+
+.bouquet-ribbon::before,
+.bouquet-ribbon::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 35px;
+    background: #f18caf;
+    top: 5px;
+    z-index: -1;
+}
+
+.bouquet-ribbon::before {
+    left: -20px;
+    transform: rotate(30deg);
+}
+
+.bouquet-ribbon::after {
+    right: -20px;
+    transform: rotate(-30deg);
+}
+
+/* BOUQUET MESSAGE */
+
+.flower-message {
+    color: #d63370;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    padding: 10px;
+}
+
+.flower-footer {
+    font-size: 13px;
+    color: #a65b78 !important;
+}
+
+/* FLOATING HEART */
+
+@keyframes beat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* FALLING SNOW */
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.flake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(105vh);
+    }
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 35px;
+    color: #f5dede;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 500px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .message {
+        padding: 23px;
+    }
+
+    .animated-bouquet {
+        transform: scale(0.85);
+        transform-origin: top center;
+        margin-bottom: -40px;
+    }
+
+    .animated-bouquet.bloom {
+        transform: scale(0.85);
+    }
+}
